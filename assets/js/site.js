@@ -2,17 +2,16 @@
   "use strict";
 
   /**
-   * Local 330 phone number slot.
-   * Placeholder until the real forwarding number is assigned.
+   * Local 330 forwarding number (NumberBarn).
    * Display value stays human-readable; tel value uses +1XXXXXXXXXX form.
    */
-  var PHONE_DISPLAY = "(330) 000-0000";
-  var PHONE_TEL = "+13300000000";
+  var PHONE_DISPLAY = "(330) 353-9107";
+  var PHONE_TEL = "+13303539107";
 
   /**
    * FormSubmit endpoint for quote requests.
    * Default inbox: hello@starkcountyseptic.com
-   * After the first live submission, confirm the FormSubmit activation email.
+   * The form must be activated via FormSubmit's confirmation email before submissions are delivered.
    */
   var FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@starkcountyseptic.com";
 
@@ -147,19 +146,53 @@
           submitBtn.textContent = "Sending…";
         }
 
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = controller
+          ? window.setTimeout(function () {
+              controller.abort();
+            }, 20000)
+          : null;
+
+        function showSendError() {
+          if (status) {
+            status.innerHTML =
+              'We could not send the form just now. Please call <a data-phone-link href="tel:' +
+              PHONE_TEL +
+              '"><span data-phone-display>' +
+              PHONE_DISPLAY +
+              '</span></a> or email <a href="mailto:hello@starkcountyseptic.com">hello@starkcountyseptic.com</a>.';
+            status.className = "form-status is-error";
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Request a callback";
+          }
+        }
+
         fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         })
           .then(function (response) {
-            if (!response.ok) throw new Error("Form submit failed");
-            return response.json().catch(function () {
-              return {};
-            });
+            return response
+              .json()
+              .catch(function () {
+                return {};
+              })
+              .then(function (data) {
+                // FormSubmit can answer 200 OK with {"success":"false"} (e.g. form not activated).
+                var ok =
+                  response.ok &&
+                  data &&
+                  (data.success === "true" || data.success === true);
+                if (!ok) throw new Error("Form submit failed");
+                return data;
+              });
           })
           .then(function () {
             form.reset();
@@ -171,20 +204,9 @@
               if (el.name !== "_honey") el.disabled = true;
             });
           })
-          .catch(function () {
-            if (status) {
-              status.innerHTML =
-                'We could not send the form just now. Please call <a data-phone-link href="tel:' +
-                PHONE_TEL +
-                '"><span data-phone-display>' +
-                PHONE_DISPLAY +
-                "</span></a> or try again.";
-              status.className = "form-status is-error";
-            }
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = "Request a callback";
-            }
+          .catch(showSendError)
+          .then(function () {
+            if (timer) window.clearTimeout(timer);
           });
       });
     });
