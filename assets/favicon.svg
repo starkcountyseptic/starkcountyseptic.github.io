@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stark County Septic">
+  <rect width="64" height="64" rx="16" fill="#1c3b2e"/>
+  <path d="M32 10c8 10 16 16.5 16 26a16 16 0 1 1-32 0c0-9.5 8-16 16-26z" fill="#c4a574"/>
+  <path d="M32 22c4.5 6 9 9.6 9 15a9 9 0 1 1-18 0c0-5.4 4.5-9 9-15z" fill="#f6f1e8"/>
+</svg>
