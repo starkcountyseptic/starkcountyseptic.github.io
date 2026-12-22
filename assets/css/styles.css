@@ -107,6 +107,8 @@ a:hover {
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.01em;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand span:last-child {
@@ -182,6 +184,7 @@ a:hover {
   text-decoration: none;
   padding: 10px 8px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -192,6 +195,8 @@ a:hover {
 
 .btn.header-call {
   display: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hero {
@@ -681,33 +686,17 @@ textarea {
     padding-bottom: 0;
   }
 
-  .nav-toggle,
   .call-bar {
     display: none;
   }
 
-  .site-nav {
-    display: block;
-    position: static;
-    background: transparent;
-    padding: 0;
-    border: 0;
-  }
-
-  .site-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 2px;
-  }
-
-  .site-nav a {
-    padding: 8px 10px;
-    font-size: 0.95rem;
+  .nav-toggle {
+    margin-left: auto;
   }
 
   .btn.header-call {
     display: inline-flex;
+    align-items: center;
   }
 
   .trust-strip .wrap,
@@ -743,5 +732,51 @@ textarea {
 
   .city-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Desktop header: brand, all 8 nav links and the Call button on one line. */
+@media (min-width: 1120px) {
+  .site-header .wrap {
+    width: min(1240px, calc(100% - 40px));
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    padding: 0;
+    border: 0;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .site-nav li {
+    flex-shrink: 0;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 9px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }
