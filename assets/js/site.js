@@ -112,6 +112,7 @@
     document.querySelectorAll("[data-quote-form]").forEach(function (form) {
       var status = form.querySelector("[data-form-status]");
       var submitBtn = form.querySelector("[type='submit']");
+      var submitLabel = submitBtn ? submitBtn.textContent : "";
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -182,7 +183,7 @@
           }
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = "Request a callback";
+            submitBtn.textContent = submitLabel || "Request a callback";
           }
         }
 

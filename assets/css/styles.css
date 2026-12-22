@@ -780,3 +780,325 @@ textarea {
     flex-shrink: 0;
   }
 }
+
+/* ===== Lead-conversion simplification (Dec 2026) ===== */
+
+/* Header Call pill: never wraps, never shrinks. */
+.btn.header-call {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (min-width: 760px) {
+  .btn.header-call {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Mobile menu extras: service-area links + Call button (desktop shows only the 3 service links). */
+.site-nav .nav-areas-label {
+  margin-top: 8px;
+  padding: 8px 8px 2px;
+  border-top: 1px solid rgba(196, 165, 116, 0.28);
+  color: #d7c7a8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.site-nav .nav-call {
+  margin-top: 10px;
+}
+.site-nav .nav-call a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--copper);
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-nav .nav-call a:hover {
+  background: var(--copper-dark);
+  color: #fff;
+}
+
+/* Desktop nav can switch on earlier now that there are only 3 links. */
+@media (min-width: 900px) {
+  .nav-toggle {
+    display: none;
+  }
+  .site-nav {
+    display: block;
+    position: static;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    background: transparent;
+    padding: 0;
+    border: 0;
+  }
+  .site-nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .site-nav li {
+    flex-shrink: 0;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-size: 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .site-nav .nav-areas-label,
+  .site-nav .nav-area,
+  .site-nav .nav-call {
+    display: none;
+  }
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Homepage hero: 2-column layout with the quote form above the fold. */
+.hero-lead {
+  min-height: 0;
+  align-items: center;
+}
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+  padding: 32px 0 40px;
+}
+.hero-lead .hero-copy {
+  padding: 0;
+}
+.hero-lead h1 {
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+}
+.hero-sub {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+}
+.hero-trust {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.hero-trust li {
+  position: relative;
+  padding-left: 28px;
+  color: #f6f1e8;
+  font-weight: 600;
+}
+.hero-trust li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--forest-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.btn-lg {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.btn-block {
+  width: 100%;
+}
+.hero-form {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.quote-card {
+  background: #fffdf9;
+  border: 3px solid var(--gold);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+.quote-title {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: var(--forest-deep);
+}
+.quote-sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.quote-card .form-grid {
+  gap: 10px;
+}
+.quote-card .field-error:empty {
+  display: none;
+}
+.quote-card .form-status:empty {
+  display: none;
+}
+.quote-card input,
+.quote-card select {
+  border: 2px solid #b9a98f;
+}
+.quote-card button[type="submit"] {
+  min-height: 54px;
+  font-size: 1.1rem;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Service cards */
+.service-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-top: 5px solid var(--copper);
+}
+.service-card:hover {
+  transform: translateY(-2px);
+  color: inherit;
+}
+.service-card .card-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--copper-dark);
+}
+
+/* How it works */
+.steps {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  counter-reset: step;
+}
+.steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.steps h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+.steps p {
+  margin: 0;
+  color: var(--muted);
+}
+.step-num {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Service areas */
+.area-links {
+  list-style: none;
+  margin: 18px 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.area-links a {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  text-decoration: none;
+}
+.area-links a:hover {
+  border-color: var(--copper);
+}
+.area-also {
+  color: var(--muted);
+  margin: 0;
+}
+.areas-faq .faq-list {
+  margin-top: 14px;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px 0 64px;
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .areas-faq {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+}
+
+/* Simple header/footer for thank-you and 404 */
+.simple-page main.section {
+  min-height: 50vh;
+}
+
+/* Fix: hero paragraph color was washing out the quote-card subtitle. */
+.hero .quote-sub {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Compact mobile hero so the quote form starts higher on phones. */
+@media (max-width: 899px) {
+  .hero-grid {
+    gap: 18px;
+    padding: 24px 0 32px;
+  }
+  .hero-lead h1 {
+    font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+  }
+  .hero-lead .hero-actions {
+    margin-top: 16px;
+  }
+  .quote-card {
+    padding: 18px;
+  }
+}
