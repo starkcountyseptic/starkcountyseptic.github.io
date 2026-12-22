@@ -199,14 +199,13 @@
           <p class="lede">Tell us the Alliance-area city or ZIP and the service you need. We connect local homeowners with licensed installers and inspectors.</p>
           <p>Prefer to talk now? Call <a data-phone-link href="tel:+13303539107"><span data-phone-display>(330) 353-9107</span></a>.</p>
         </div>
-        <form class="form-card" data-quote-form action="https://formsubmit.co/hello@starkcountyseptic.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="Stark County Septic quote request">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://starkcountyseptic.com/thank-you/">
-          <div class="hp">
-            <label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-          </div>
+        <form class="form-card" data-quote-form action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="a0fbadf9-9bae-4608-bfb9-a9b169119a41">
+          <input type="hidden" name="from_name" value="Stark County Septic">
+          <input type="hidden" name="subject" value="New Septic Lead — Stark County Septic">
+          <input type="hidden" name="redirect" value="https://starkcountyseptic.com/thank-you/">
+          <input type="hidden" name="page" value="https://starkcountyseptic.com/alliance/">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="form-grid">
             <label for="name">Name
               <input id="name" name="name" type="text" autocomplete="name" required>

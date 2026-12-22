@@ -9,11 +9,14 @@
   var PHONE_TEL = "+13303539107";
 
   /**
-   * FormSubmit endpoint for quote requests.
-   * Default inbox: hello@starkcountyseptic.com
-   * The form must be activated via FormSubmit's confirmation email before submissions are delivered.
+   * Web3Forms endpoint for quote requests.
+   * Delivers to the inbox linked to the public access key (hello@starkcountyseptic.com).
+   * The access key is public by design and is also present in each form's hidden input.
    */
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@starkcountyseptic.com";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_ACCESS_KEY = "a0fbadf9-9bae-4608-bfb9-a9b169119a41";
+  var THANK_YOU_URL = "/thank-you/";
+  var SUBMIT_TIMEOUT_MS = 15000;
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -125,21 +128,35 @@
           return;
         }
 
-        var honey = form.elements.namedItem("_honey");
-        if (honey && honey.value) {
+        var botcheck = form.elements.namedItem("botcheck");
+        if (botcheck && botcheck.checked) {
           return;
         }
 
+        var pageField = form.elements.namedItem("page");
+        if (!pageField) {
+          pageField = document.createElement("input");
+          pageField.type = "hidden";
+          pageField.name = "page";
+          form.appendChild(pageField);
+        }
+        pageField.value = window.location.href;
+
         var payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          from_name: "Stark County Septic",
+          subject: "New Septic Lead — Stark County Septic",
+          botcheck: false,
           name: form.elements.namedItem("name").value.trim(),
           phone: form.elements.namedItem("phone").value.trim(),
           location: form.elements.namedItem("location").value.trim(),
           service: form.elements.namedItem("service").value,
-          page: window.location.href,
-          _subject: "Stark County Septic quote request",
-          _template: "table",
-          _captcha: "false"
+          page: window.location.href
         };
+        var emailField = form.elements.namedItem("email");
+        if (emailField && emailField.value.trim()) payload.email = emailField.value.trim();
+        var messageField = form.elements.namedItem("message");
+        if (messageField && messageField.value.trim()) payload.message = messageField.value.trim();
 
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -150,7 +167,7 @@
         var timer = controller
           ? window.setTimeout(function () {
               controller.abort();
-            }, 20000)
+            }, SUBMIT_TIMEOUT_MS)
           : null;
 
         function showSendError() {
@@ -185,11 +202,8 @@
                 return {};
               })
               .then(function (data) {
-                // FormSubmit can answer 200 OK with {"success":"false"} (e.g. form not activated).
-                var ok =
-                  response.ok &&
-                  data &&
-                  (data.success === "true" || data.success === true);
+                // Web3Forms answers {"success":true,...} only when the submission was accepted.
+                var ok = response.ok && data && data.success === true;
                 if (!ok) throw new Error("Form submit failed");
                 return data;
               });
@@ -200,9 +214,7 @@
               status.textContent = "Thank you. Your request was sent. We will follow up shortly.";
               status.className = "form-status is-ok";
             }
-            form.querySelectorAll("input, select, button").forEach(function (el) {
-              if (el.name !== "_honey") el.disabled = true;
-            });
+            window.location.assign(THANK_YOU_URL);
           })
           .catch(showSendError)
           .then(function () {
